@@ -2,6 +2,10 @@
 
 namespace AIC\Classes\Widgets;
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 use \Elementor\Controls_Manager;
 use \Elementor\Group_Control_Background;
 use \Elementor\Group_Control_Border;
@@ -675,7 +679,7 @@ class AICImageComparisonWidget extends Widget_Base
                             ],
                             'default' => 'grayscale(100%)',
                             'selectors'  => [
-                                '{{WRAPPER}} .aic-image-container .aic-after-img' => 'filter: {{aic_image_filter}};',
+                                '{{WRAPPER}} .aic-image-container .aic-after-img' => 'filter: {{VALUE}};',
                             ],
                         ]
                     );
@@ -719,4 +723,4 @@ class AICImageComparisonWidget extends Widget_Base
         <?php
         echo '</div>';
     }
-} 
+}

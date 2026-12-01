@@ -80,7 +80,6 @@ Yes, you can style the handle color, background type, border radius and box shad
 = 2.0.5 (December 01, 2026) =
 * Security: Fixed a stored cross-site scripting (XSS) vulnerability in the image comparison labels.
 * Security: Escaped widget output and replaced HTML string concatenation with safe DOM insertion.
-* Fix: Image filter styles now apply correctly.
 * Tested with WordPress 7.1.
 
 = 2.0.4 (December 08, 2025) =

@@ -11,14 +11,14 @@
  * Domain Path: /languages
 */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 define('AIC_DIR_FILE', __FILE__);
 define('AIC_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('AIC_LITE', 'advancedImageComparisonLite');
 define('AIC_PLUGIN_VERSION', '2.0.5');
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
 
 /**
  * Main Advanced Image Comparison Class
@@ -84,10 +84,12 @@ final class AdvancedImageComparison
 	 * An instance of the class.
 	 */
 	public static function instance() {
+
 		if ( is_null( self::$_instance ) ) {
 			self::$_instance = new self();
 		}
 		return self::$_instance;
+
 	}
 
 	/**
@@ -98,7 +100,9 @@ final class AdvancedImageComparison
 	 * @access public
 	 */
 	public function __construct() {
+
 		add_action( 'plugins_loaded', [ $this, 'on_plugins_loaded' ] );
+
 	}
 
 	/**
@@ -114,6 +118,7 @@ final class AdvancedImageComparison
 	 * @access public
 	 */
 	public function on_plugins_loaded() {
+		
 		if ( $this->is_compatible() ) {
 			add_action( 'elementor/init', [ $this, 'init' ] );
 		}
@@ -124,8 +129,10 @@ final class AdvancedImageComparison
 	
 	public function aic_admin_Notice() {
 		//get the current screen
-		$screen = get_current_screen();
-		//Checks if settings updated 
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		$user_id = get_current_user_id();
 
 		$nonce = wp_create_nonce('aic_dismiss_notice_nonce');
@@ -151,11 +158,15 @@ final class AdvancedImageComparison
 
 
 	public function aic_notice_dismissed() {
-		$user_id = get_current_user_id();
-
 		if ( ! isset( $_GET['aic-dismissed-notice'], $_GET['aic_nonce'] ) ) {
 			return;
 		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$user_id = get_current_user_id();
 
 		$nonce = sanitize_text_field( wp_unslash( $_GET['aic_nonce'] ) );
 
@@ -245,7 +256,7 @@ final class AdvancedImageComparison
 		// Register widget
 		$widgets_manager->register( new AIC\Classes\Widgets\AICImageComparisonWidget() );
 	}
-
+	
 	/**
 	 * Admin notice
 	 *
