@@ -16,7 +16,8 @@
 
       var sliderPct = options.default_offset_pct;
       var container = $(this);
-      var sliderOrientation = options.orientation;
+      // Whitelist orientation so it can never inject markup into class names.
+      var sliderOrientation = (options.orientation === 'vertical') ? 'vertical' : 'horizontal';
       var beforeDirection = (sliderOrientation === 'vertical') ? 'down' : 'left';
       var afterDirection = (sliderOrientation === 'vertical') ? 'up' : 'right';
 
@@ -25,8 +26,19 @@
       if(!options.no_overlay) {
         container.append("<div class='twentytwenty-overlay'></div>");
         var overlay = container.find(".twentytwenty-overlay");
-        overlay.append("<div class='twentytwenty-before-label' data-content='"+options.before_label+"'></div>");
-        overlay.append("<div class='twentytwenty-after-label' data-content='"+options.after_label+"'></div>");
+
+        // Build labels with DOM methods so label text is never parsed as HTML.
+        // .attr() sets the value as a plain string, so quotes cannot break out of the attribute.
+        overlay.append(
+          $("<div></div>")
+            .addClass("twentytwenty-before-label")
+            .attr("data-content", String(options.before_label))
+        );
+        overlay.append(
+          $("<div></div>")
+            .addClass("twentytwenty-after-label")
+            .attr("data-content", String(options.after_label))
+        );
       }
       var beforeImg = container.find("img:first");
       var afterImg = container.find("img:last");

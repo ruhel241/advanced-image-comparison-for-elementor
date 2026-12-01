@@ -12,7 +12,6 @@ use \Elementor\Widget_Base;
 
 class AICImageComparisonWidget extends Widget_Base
 {
-    
     public function get_name() 
     {
         return "aic-image-comparison";
@@ -35,7 +34,6 @@ class AICImageComparisonWidget extends Widget_Base
 
     protected function register_controls()
     {
-        
         /**
          * Image Comparison 
         */
@@ -630,23 +628,23 @@ class AICImageComparisonWidget extends Widget_Base
                     $this->add_control(
                         'aic_before_image_filter',
                         [
-                            'label'   => esc_html__( 'Befor Image Filter', 'advanced-image-comparison-for-elementor' ),
+                            'label'   => esc_html__( 'Before Image Filter', 'advanced-image-comparison-for-elementor' ),
                             'type'    => Controls_Manager::SELECT,
                             'options' => [
-                                '' => esc_html__( 'None', 'advanced-image-comparison-for-elementor' ),
-                                'blur(4px)' => esc_html__( 'Blur', 'advanced-image-comparison-for-elementor' ),
-                                'brightness(0.30)' => esc_html__( 'Brightness', 'advanced-image-comparison-for-elementor' ),
-                                'contrast(180%)'   => esc_html__( 'Contrast', 'advanced-image-comparison-for-elementor' ),
-                                'grayscale(100%)'  => esc_html__( 'Grayscale', 'advanced-image-comparison-for-elementor' ),
-                                'hue-rotate(180deg)'=> esc_html__( 'Hue Rotate', 'advanced-image-comparison-for-elementor' ),
-                                'invert(100%)'   => esc_html__( 'Invert', 'advanced-image-comparison-for-elementor' ),
-                                'opacity(50%)'   => esc_html__( 'Opacity', 'advanced-image-comparison-for-elementor' ),
-                                'saturate(7)'   => esc_html__( 'Saturate', 'advanced-image-comparison-for-elementor' ),
-                                'sepia(100%)'   => esc_html__( 'Sepia', 'advanced-image-comparison-for-elementor' ),
+                                ''                    => esc_html__( 'None', 'advanced-image-comparison-for-elementor' ),
+                                'blur(4px)'           => esc_html__( 'Blur', 'advanced-image-comparison-for-elementor' ),
+                                'brightness(0.30)'    => esc_html__( 'Brightness', 'advanced-image-comparison-for-elementor' ),
+                                'contrast(180%)'      => esc_html__( 'Contrast', 'advanced-image-comparison-for-elementor' ),
+                                'grayscale(100%)'     => esc_html__( 'Grayscale', 'advanced-image-comparison-for-elementor' ),
+                                'hue-rotate(180deg)'  => esc_html__( 'Hue Rotate', 'advanced-image-comparison-for-elementor' ),
+                                'invert(100%)'        => esc_html__( 'Invert', 'advanced-image-comparison-for-elementor' ),
+                                'opacity(50%)'        => esc_html__( 'Opacity', 'advanced-image-comparison-for-elementor' ),
+                                'saturate(7)'         => esc_html__( 'Saturate', 'advanced-image-comparison-for-elementor' ),
+                                'sepia(100%)'         => esc_html__( 'Sepia', 'advanced-image-comparison-for-elementor' ),
                             ],
-                            'default' => '',
-                            'selectors'  => [
-                                '{{WRAPPER}} .aic-image-container .aic-before-img' => 'filter: {{aic_image_filter}};',
+                            'default'   => '',
+                            'selectors' => [
+                                '{{WRAPPER}} .aic-image-container .aic-before-img' => 'filter: {{VALUE}};',
                             ],
                         ]
                     );
@@ -687,36 +685,38 @@ class AICImageComparisonWidget extends Widget_Base
     }
 
     protected function render() {
-       
         $settings = $this->get_settings_for_display();
-        $beforeImage = $settings['aic_before_image'];
-        $beforeImageAlt = $settings['aic_before_image_alt'];
-        $afterImage = $settings['aic_after_image'];
-        $afterImageAlt = $settings['aic_after_image_alt'];
-        $imageVisibility = $settings['aic_image_visibility']['size'];
 
-        $this->add_render_attribute(
-            'aic-attr',
-            [
-                'id'                => 'aic-image-comparison-' . esc_attr( $this->get_id() ),
-                'class'             => ['aic-image-container'],
-                'data-offset'       => $imageVisibility ? ( $imageVisibility / 100 ) : 0,
-                'data-orientation'  => $settings['aic_image_orientation'],
-                'data-before_label' => $settings['aic_before_image_label'],
-                'data-after_label'  => $settings['aic_after_image_label'],
-                'data-overlay'      => $settings['aic_image_overlay'],
-                'data-onhover'      => $settings['aic_image_move_slider_on_hover'],
-                'data-click_to_move'=> $settings['aic_image_click_to_move'],
-            ]
-        );
+        $before_image     = isset( $settings['aic_before_image']['url'] ) ? $settings['aic_before_image']['url'] : '';
+        $after_image      = isset( $settings['aic_after_image']['url'] ) ? $settings['aic_after_image']['url'] : '';
+        $before_image_alt = isset( $settings['aic_before_image_alt'] ) ? $settings['aic_before_image_alt'] : '';
+        $after_image_alt  = isset( $settings['aic_after_image_alt'] ) ? $settings['aic_after_image_alt'] : '';
 
+        $image_visibility = isset( $settings['aic_image_visibility']['size'] ) ? (float) $settings['aic_image_visibility']['size'] : 0;
+
+        $orientation = ( isset( $settings['aic_image_orientation'] ) && 'vertical' === $settings['aic_image_orientation'] ) ? 'vertical' : 'horizontal';
+
+        $attributes = [
+            'id'                 => 'aic-image-comparison-' . $this->get_id(),
+            'class'              => 'aic-image-container',
+            'data-offset'        => $image_visibility ? ( $image_visibility / 100 ) : 0,
+            'data-orientation'   => $orientation,
+            'data-before_label'  => isset( $settings['aic_before_image_label'] ) ? sanitize_text_field( $settings['aic_before_image_label'] ) : '',
+            'data-after_label'   => isset( $settings['aic_after_image_label'] ) ? sanitize_text_field( $settings['aic_after_image_label'] ) : '',
+            'data-overlay'       => ( isset( $settings['aic_image_overlay'] ) && 'yes' === $settings['aic_image_overlay'] ) ? 'yes' : 'no',
+            'data-onhover'       => ( isset( $settings['aic_image_move_slider_on_hover'] ) && 'yes' === $settings['aic_image_move_slider_on_hover'] ) ? 'yes' : 'no',
+            'data-click_to_move' => ( isset( $settings['aic_image_click_to_move'] ) && 'yes' === $settings['aic_image_click_to_move'] ) ? 'yes' : 'no',
+        ];
+
+        echo '<div';
+        foreach ( $attributes as $name => $value ) {
+            echo ' ' . esc_attr( $name ) . '="' . esc_attr( $value ) . '"';
+        }
+        echo '>';
         ?>
-        
-        <div <?php echo wp_kses_post($this->get_render_attribute_string( 'aic-attr' )); ?>>
-			<img class="aic-before-img" alt="<?php echo esc_attr( $beforeImageAlt ); ?>" src="<?php echo esc_url( $beforeImage['url'] ); ?>">
-			<img class="aic-after-img" alt="<?php  echo esc_attr( $afterImageAlt ); ?>" src="<?php echo esc_url( $afterImage['url'] );  ?>">
-        </div>
-
+            <img class="aic-before-img" alt="<?php echo esc_attr( $before_image_alt ); ?>" src="<?php echo esc_url( $before_image ); ?>">
+            <img class="aic-after-img" alt="<?php echo esc_attr( $after_image_alt ); ?>" src="<?php echo esc_url( $after_image ); ?>">
         <?php
+        echo '</div>';
     }
 } 

@@ -1,97 +1,108 @@
 === Advanced Image Comparison for Elementor ===
 Contributors: ruhel241, wpcreativeidea
-Tags:  before after image comparison slider, Elementor, Image Comparison, after, before.
-Requires at least: 4.5
+Tags: before after, image comparison, elementor, comparison slider, image slider
+Requires at least: 5.0
+Tested up to: 7.1
 Requires PHP: 7.0
-Tested up to: 6.9
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Advanced Image Comparison is a fully Responsive, you can add before image and after image. 
+A fully responsive before and after image comparison slider widget for Elementor.
 
 == Description ==
 
-Advanced Image Comparison is a fully Responsive. 
-You can comparison your image. Comparison before image and after image. You can also image filtering.
-Customize image container, image radius, image border. Label customizing text color, background color border radius etc.
-You can set image overlay. Divider width, color. Handle color, background color, border radius etc. 
-Additional options image visibility set, layout, move slider on click, move slider on hover, image overlay.
+Advanced Image Comparison for Elementor adds a fully responsive before and after image comparison widget to Elementor. Visitors can drag the slider to compare two images, either horizontally or vertically.
 
-== Features ==  
+You can customize the image container, image radius and image border. Labels can be styled with text color, background color, border radius and more. You can also set an image overlay, change the divider width and color, and style the handle (color, background, border radius and more). Image filters can be applied to the before and after images.
 
-* Fully Responsive
-* 2 layouts (Horizontal and vertical)
+Additional options include image visibility, layout, move slider on click, move slider on hover and image overlay.
+
+**This plugin requires Elementor to be installed and activated.**
+
+== Features ==
+
+* Fully responsive
+* 2 layouts (horizontal and vertical)
 * Image visibility
 * Move slider on click
-* Move slider on Hover
-* Image Overlay
-* Image Container 
-* Image Filter
-* Image Overlay
-* Divider
-* Styling options etc
+* Move slider on hover
+* Image overlay
+* Image container styling
+* Image filter
+* Label styling
+* Divider styling
+* Handle styling
+* Elementor dynamic content support
 
 == Installation ==
 
-This section describes how to install the plugin and get it working.
-e.g.
-
-1. Upload the plugin files to the /wp-content/plugins/ directory, or install the plugin through the WordPress plugins screen directly.
-1. Activate the plugin through the ‘Plugins’ screen in WordPress
+1. Make sure the Elementor plugin is installed and activated.
+2. Upload the plugin files to the `/wp-content/plugins/advanced-image-comparison-for-elementor` directory, or install the plugin through the WordPress Plugins screen directly.
+3. Activate the plugin through the "Plugins" screen in WordPress.
+4. Edit a page with Elementor and search for "Advanced Image Comparison" in the widget panel.
 
 == Frequently Asked Questions ==
 
-= Is it Responsive  =
-Yes it is fully Responsive.
+= Is it responsive? =
+Yes, it is fully responsive.
 
-= Can I Use Unlimited Image Comparison Block =
-Yes you can use unlimited Image Comparison Block in your website.
+= Can I use unlimited image comparison blocks? =
+Yes, you can use unlimited image comparison blocks on your website.
 
-= Can I Customize Image Container =
-Yes you can customize Image Container width, border type, border radius.
+= Can I customize the image container? =
+Yes, you can customize the image container width, border type and border radius.
 
-= Can I customize image overlay =
-Yes you can customize image overlay add background image or color.
+= Can I customize the image overlay? =
+Yes, you can customize the image overlay with a background image or color.
 
-= Can I Styling Label =
-Yes you can style label name, fontsize change, color, typoghaphy etc.
+= Can I style the label? =
+Yes, you can style the label text, font size, color, typography and more.
 
-= Can I Styling Divider =
-Yes you can style color and width.
+= Can I style the divider? =
+Yes, you can style the divider color and width.
 
-= Can I Styling Handle =
-Yes you can style color and background type, border radius box shadow.
+= Can I style the handle? =
+Yes, you can style the handle color, background type, border radius and box shadow.
 
 == Screenshots ==
 
-1. Vertical Layout
-2. Horizontal Layout
-3. Hotel Room Compare
-4. Image Compare
+1. Vertical layout
+2. Horizontal layout
+3. Hotel room compare
+4. Image compare
 5. Customization styling
-6. Frontend Room view
-7. Frontend Image view
+6. Frontend room view
+7. Frontend image view
 
 == Changelog ==
 
-= 2.0.4 (Date: December 08 2025) =
-* WordPress Version 6.9 Compatible
+= 2.0.5 (December 01, 2026) =
+* Security: Fixed a stored cross-site scripting (XSS) vulnerability in the image comparison labels.
+* Security: Escaped widget output and replaced HTML string concatenation with safe DOM insertion.
+* Fix: Image filter styles now apply correctly.
+* Tested with WordPress 7.1.
+
+= 2.0.4 (December 08, 2025) =
+* Tested with WordPress 6.9.
 
 = 2.0.3 =
-* WordPress Version 6.6.1 Compatible 
+* Tested with WordPress 6.6.1.
 
 = 2.0.2 =
-* WordPress Version 6.2.2 Compatible 
+* Tested with WordPress 6.2.2.
 
 = 2.0.1 =
-* Added Elementor Dynamic content options
+* Added Elementor dynamic content options.
 
 = 2.0.0 =
-* Compatible WordPress 6.0.1 Latest version
-* Bug fix
+* Compatible with WordPress 6.0.1.
+* Bug fixes.
 
 = 1.0.0 =
-* Init First version
+* Initial release.
 
 == Upgrade Notice ==
+
+= 2.0.5 =
+Security update: fixes a stored XSS vulnerability in the image comparison labels. All users should update immediately.

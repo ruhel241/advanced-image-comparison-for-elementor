@@ -6,10 +6,127 @@
     overflow: hidden;
     padding: 0;
     position: relative;
+
+    // .aic-before-img-text {
+    //     position: absolute;
+    //     z-index: 999999;
+    //     color: red;
+    //     border: solid;
+    //     display: flex;
+    //     background: yellow;
+    //     justify-content: center;
+    //     align-items: center;
+    //     padding: 20px;
+    //     bottom: 0;
+    //     left: 0;
+    //     margin-left: 15px;
+    //     margin-bottom: 60px;
+    // }
+
+    // .aic-after-img-text {
+    //     position: absolute;
+    //     z-index: 999999;
+    //     color: red;
+    //     border: solid;
+    //     display: flex;
+    //     background: yellow;
+    //     justify-content: center;
+    //     align-items: center;
+    //     padding: 20px;
+    //     bottom: 0;
+    //     right: 0;
+    //     margin-right: 15px;
+    //     margin-bottom: 60px;
+    // }
+
+    .aic-certer-text {
+        position: absolute;
+        z-index: 999999;
+        color: red;
+        border: solid;
+        display: flex;
+        background: yellow;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        margin: 0;
+    }
 }
 
 .aic-image-container > img {
     display: block;
     width: 100%;
     max-width: none !important;
+}
+
+
+.aic-vertical {
+    .aic-before-img-text {
+        position: absolute;
+        z-index: 999999;
+        color: red;
+        border: solid;
+        display: flex;
+        background: yellow;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        // bottom: 0;
+        // left: 0;
+        margin-left: 15px;
+        margin-bottom: 60px;
+    }
+
+    .aic-after-img-text {
+        position: absolute;
+        z-index: 999999;
+        color: red;
+        border: solid;
+        display: flex;
+        background: yellow;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        bottom: 0;
+        // right: 0;
+        margin-left: 15px;
+        margin-bottom: 60px;
+    }
+}
+
+.aic-horizontal {
+    .aic-before-img-text {
+        position: absolute;
+        z-index: 999999;
+        color: red;
+        border: solid;
+        display: flex;
+        background: yellow;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        bottom: 0;
+        left: 0;
+        margin-left: 15px;
+        margin-bottom: 60px;
+    }
+
+    .aic-after-img-text {
+        position: absolute;
+        z-index: 999999;
+        color: red;
+        border: solid;
+        display: flex;
+        background: yellow;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        bottom: 0;
+        right: 0;
+        margin-right: 15px;
+        margin-bottom: 60px;
+    }
 }
